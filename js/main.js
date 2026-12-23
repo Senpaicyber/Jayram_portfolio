@@ -28,14 +28,11 @@ jQuery(function($) {
 var siteIstotope = function() {
 	var $container = $('#posts').isotope({
     itemSelector : '.item',
-    isFitWidth: true
+    percentPosition: true,
+    masonry: { columnWidth: '.item' }
   });
 
-  $(window).resize(function(){
-    $container.isotope({
-      columnWidth: '.col-sm-3'
-    });
-  });
+
   
   $container.isotope({ filter: '*' });
 
@@ -714,3 +711,18 @@ document.querySelectorAll('.career-card[role="button"]').forEach(function (card)
     }
   });
 });
+
+/* Keep the gallery aligned when mobile viewport dimensions change. */
+(function () {
+  var timer;
+  function refreshLayout() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var gallery = window.jQuery && window.jQuery('#posts');
+      if (gallery && gallery.data('isotope')) gallery.isotope('layout');
+    }, 180);
+  }
+  window.addEventListener('resize', refreshLayout);
+  window.addEventListener('orientationchange', refreshLayout);
+  window.addEventListener('pageshow', refreshLayout);
+})();

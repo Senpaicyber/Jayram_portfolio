@@ -31,3 +31,11 @@ img { max-width: 100%; }
   .career-card.is-flipped .career-card-inner { transform: rotateY(180deg); }
 }
 .career-card.is-flipped .career-card-inner, .career-card:focus-visible .career-card-inner { transform: rotateY(180deg); }
+
+html { -webkit-text-size-adjust: 100%; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+#posts { width: 100%; }
+#posts .item { box-sizing: border-box; }
+#posts .portfolio-item img { display: block; max-width: 100%; height: auto; }
