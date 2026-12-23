@@ -699,3 +699,18 @@ document.querySelectorAll('.career-card').forEach(card => {
     card.classList.toggle('flipped');
   });
 });
+
+/* Support keyboard and touch access to experience details. */
+document.querySelectorAll('.career-card[role="button"]').forEach(function (card) {
+  function toggleCard() {
+    var flipped = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', String(flipped));
+  }
+  card.addEventListener('click', toggleCard);
+  card.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleCard();
+    }
+  });
+});
