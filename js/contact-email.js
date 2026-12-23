@@ -5,8 +5,7 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     var fields = new FormData(form);
-    var subject = 'Portfolio contact';
-    var body = 'Name: ' + fields.get('name') + '\nEmail: ' + fields.get('email') + '\n\n' + fields.get('message');
-    window.location.href = 'mailto:jaymagar74@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var body = 'Name: ' + fields.get('name') + '\n\n' + fields.get('message');
+    window.location.href = 'mailto:jaymagar74@gmail.com?subject=' + encodeURIComponent('Portfolio contact') + '&body=' + encodeURIComponent(body);
   });
 })();
