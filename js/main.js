@@ -19,7 +19,7 @@ jQuery(function($) {
 	scrollWindow();
 	counter();
 	jarallaxPlugin();
-	contactForm();
+	// Contact uses the visitor’s email application.
 	stickyFillPlugin();
 	animateReveal();
 
