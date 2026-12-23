@@ -1,4 +1,5 @@
 const dictionary = {
+"Get in Touch":"Me contacter",
 "Scroll":"Défiler","About Me":"À propos de moi","Professional Profile":"Profil professionnel","I'm":"Je suis",
 "Experienced Security Officer":"Agent de sécurité expérimenté",
 "with over a decade of expertise in":"avec plus de dix ans d’expertise en",
